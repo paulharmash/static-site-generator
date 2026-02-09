@@ -1,5 +1,6 @@
 import re
 from textnode import TextNode, TextType
+from split_delimiter import split_nodes_delimiter
 
 def extract_markdown_images(text):
     return re.findall(r"!\[([^\[\]]*)\]\(([^\(\)]*)\)", text)
@@ -49,26 +50,14 @@ def split_nodes_link(old_nodes):
                     new_nodes.append(TextNode(part, TextType.TEXT))
     return new_nodes
 
-"""
-def split_nodes_delimiter(old_nodes, delimiter, text_type):
-    new_nodes = []
-    for old_node in old_nodes:
-        if old_node.text_type != TextType.TEXT:
-            new_nodes.append(old_node)
-            continue
+def text_to_textnodes(text):
+    nodes = [TextNode(text, TextType.TEXT)]
 
-        if delimiter not in old_node.text:
-            new_nodes.append(old_node)
-        else:
-            parts = old_node.text.split(delimiter)
-            if len(parts) % 2 == 0:
-                raise ValueError("Invalid Markdown syntax")
-            for i, part in enumerate(parts):
-                if i % 2 == 0:
-                    if part != "":
-                        new_nodes.append(TextNode(part, TextType.TEXT))
-                else:
-                    new_nodes.append(TextNode(part, text_type))
+    nodes = split_nodes_delimiter(nodes, "**", TextType.BOLD)
+    nodes = split_nodes_delimiter(nodes, "_", TextType.ITALIC)
+    nodes = split_nodes_delimiter(nodes, "`", TextType.CODE)
 
-    return new_nodes
-"""
+    nodes = split_nodes_image(nodes)
+    nodes = split_nodes_link(nodes)
+
+    return nodes
