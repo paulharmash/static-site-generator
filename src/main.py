@@ -1,6 +1,8 @@
 import os
 import shutil
 
+from page_generation import generate_page
+
 def copy_static_to_public():
     path_to_public = "./public"
     path_to_source = "./static"
@@ -28,13 +30,9 @@ def copying(path_to_source, path_to_public):
             else:
                 print(f"Copying: {new_path} > {dest_path}")
                 copying(new_path, dest_path)
-                
-    
-
 
 def main():
-    #node = TextNode("This is some anchor text", Inline.LINK, "https://www.boot.dev")
-    #print(node)
     copy_static_to_public()
+    generate_page("content/index.md", "template.html", "public/index.html")
 
 main()
