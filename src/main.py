@@ -1,7 +1,7 @@
 import os
 import shutil
 
-from page_generation import generate_page
+from page_generation import generate_pages_recursive
 
 def copy_static_to_public():
     path_to_public = "./public"
@@ -33,6 +33,6 @@ def copying(path_to_source, path_to_public):
 
 def main():
     copy_static_to_public()
-    generate_page("content/index.md", "template.html", "public/index.html")
+    generate_pages_recursive("content", "template.html", "public")
 
 main()
