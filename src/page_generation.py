@@ -18,8 +18,10 @@ def generate_page(from_path, template_path, dest_path, basepath):
         read_template = f.read()
     htmlnode = markdown_to_html_node(read_markdown).to_html()
     title = extract_title(read_markdown)
-    read_template = read_template.replace('href ="/', f'href ="{basepath}')
-    read_template = read_template.replace('src ="/', f'src ="{basepath}')
+    read_template = read_template.replace("{{ Title }}", title)
+    read_template = read_template.replace("{{ Content }}", htmlnode)
+    read_template = read_template.replace('href="/', f'href="{basepath}')
+    read_template = read_template.replace('src="/', f'src="{basepath}')
     
     dest_dir = os.path.dirname(dest_path)
     if dest_dir:
